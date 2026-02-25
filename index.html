@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="Lift the Children supports vulnerable children through care reform, child protection, and family-based care in Kenya.">
+    <meta name="keywords" content="Lift the Children, child protection, care reform, vulnerable children, NGO Kenya">
+    <meta name="author" content="Lift the Children">
+    <meta name="robots" content="index, follow">
+    <!-- Open Graph / Facebook -->
+    <meta property="og:title" content="Lift the Children | Supporting Vulnerable Children">
+    <meta property="og:description" content="We transform lives through family-based care, child protection, and capacity building.">
+    <meta property="og:image" content="../Images/LTC new transparent.png">
+    <meta property="og:url" content="https://www.liftthechildren.org">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Lift the Children | Supporting Vulnerable Children</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- jQuery UI -->
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
+    
+    <style>
+        /* LTC Official Colors */
+        :root {
+            --ltc-green: #1c8050;
+            --ltc-orange: #f3a52e;
+            --ltc-black: #080808;
+            --ltc-grey-white: #fafcf9;
+            --ltc-red: #C02727;
+            --ltc-footer: #144a29;
+        }
+
+        body {
+            background-color: var(--ltc-grey-white);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .navbar-brand { 
+            font-weight: 700; 
+            letter-spacing: 0.5px; 
+        }
+        
+        .navbar {
+            background-color: var(--ltc-green) !important;
+        }
+        
+        .navbar-dark .navbar-nav .nav-link {
+            color: white;
+        }
+        
+        .navbar-dark .navbar-nav .nav-link:hover {
+            color: var(--ltc-orange);
+        }
+        
+        .navbar-dark .navbar-nav .nav-link.active {
+            color: var(--ltc-orange);
+            font-weight: 600;
+        }
+        
+        .btn-warning { 
+            background-color: var(--ltc-orange); 
+            border-color: var(--ltc-orange); 
+            color: var(--ltc-black); 
+        }
+        .btn-warning:hover { 
+            background-color: #d48c1f; 
+            border-color: #d48c1f; 
+        }
+        
+        .btn-dark { 
+            background-color: var(--ltc-black); 
+            border-color: var(--ltc-black); 
+            color: white;
+        }
+        .btn-dark:hover {
+            background-color: #000;
+        }
+        
+        .btn-outline-warning {
+            border-color: var(--ltc-orange);
+            color: var(--ltc-black);
+        }
+        .btn-outline-warning:hover {
+            background-color: var(--ltc-orange);
+            border-color: var(--ltc-orange);
+        }
+        
+        /* Hero Section with Red */
+        .hero-section {
+            background: linear-gradient(135deg, var(--ltc-red), #8f1d1d);
+            color: white;
+        }
+        
+        /* Stats numbers in orange */
+        .stat-number { 
+            font-size: 2.5rem; 
+            font-weight: 800; 
+            line-height: 1.2; 
+            color: var(--ltc-orange); 
+        }
+        
+        /* Mission Vision Cards with LTC colors */
+        .mission-card, .vision-card, .purpose-card { 
+            transition: transform 0.3s, box-shadow 0.3s; 
+            border: none; 
+            border-radius: 1.5rem; 
+            background: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            height: 100%;
+        }
+        .mission-card:hover, .vision-card:hover, .purpose-card:hover { 
+            transform: translateY(-15px); 
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15) !important; 
+        }
+        
+        .icon-style { 
+            font-size: 3rem; 
+            width: 80px;
+            height: 80px;
+            line-height: 80px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+        
+        .mission-card .icon-style { 
+            color: white;
+            background: var(--ltc-green);
+        }
+        .vision-card .icon-style { 
+            color: var(--ltc-black);
+            background: var(--ltc-orange);
+        }
+        .purpose-card .icon-style { 
+            color: white;
+            background: var(--ltc-red);
+        }
+        
+        .mission-card h3 { color: var(--ltc-green); }
+        .vision-card h3 { color: var(--ltc-orange); }
+        .purpose-card h3 { color: var(--ltc-red); }
+        
+        /* Carousel styling */
+        .carousel-item img { 
+            object-fit: cover; 
+            height: 500px; 
+            width: 100%;
+        }
+        
+        .carousel-caption {
+            background: rgba(8,8,8,0.7);
+            border-radius: 20px;
+            padding: 20px;
+        }
+        
+        .carousel-indicators button {
+            background-color: var(--ltc-orange) !important;
+        }
+        
+        .carousel-control-prev-icon,
+        .carousel-control-next-icon {
+            background-color: var(--ltc-green);
+            border-radius: 50%;
+            padding: 20px;
+        }
+        
+        /* Program Preview Cards */
+        .program-preview-card {
+            transition: all 0.3s;
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            background: white;
+        }
+        .program-preview-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        
+        .program-preview-card .card-title i {
+            color: var(--ltc-orange);
+        }
+        
+        /* Testimonials */
+        .testimonial-card {
+            background: white;
+            border-left: 5px solid var(--ltc-orange);
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+        .testimonial-card:hover {
+            transform: translateX(10px);
+        }
+        
+        /* Newsletter Section */
+        .newsletter-section {
+            background: linear-gradient(135deg, var(--ltc-grey-white), #e9ecef);
+            border-radius: 20px;
+            border: 2px solid var(--ltc-green);
+        }
+        
+        .newsletter-section .btn-warning {
+            background-color: var(--ltc-green);
+            border-color: var(--ltc-green);
+            color: white;
+        }
+        .newsletter-section .btn-warning:hover {
+            background-color: #14633e;
+        }
+        
+        /* Call to Action */
+        .cta-section {
+            background-color: var(--ltc-orange);
+            color: var(--ltc-black);
+        }
+        
+        /* Back to Top */
+        #backToTop { 
+            position: fixed; 
+            bottom: 100px; 
+            right: 25px; 
+            display: none; 
+            z-index: 99; 
+            border-radius: 50%; 
+            width: 50px; 
+            height: 50px; 
+            background: var(--ltc-orange); 
+            color: var(--ltc-black); 
+            border: none; 
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2); 
+        }
+        
+        /* WhatsApp chat button */
+        .whatsapp-chat {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background: #25D366;
+            color: white;
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            z-index: 100;
+            transition: transform 0.3s;
+            text-decoration: none;
+            animation: pulse 2s infinite;
+        }
+        .whatsapp-chat:hover {
+            background: #20b859;
+            transform: scale(1.15);
+            color: white;
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5); }
+            70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+        .whatsapp-tooltip {
+            position: absolute;
+            left: 80px;
+            background: #333;
+            color: #fff;
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 0.95rem;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+            font-weight: 500;
+        }
+        .whatsapp-chat:hover .whatsapp-tooltip {
+            opacity: 1;
+        }
+        
+        /* Footer with #144a29 */
+        .ltc-footer {
+            background: #144a29 !important;
+            color: white;
+            border-top: 4px solid var(--ltc-orange);
+        }
+        
+        .ltc-footer h5 {
+            color: white;
+            font-weight: 700;
+            border-bottom: 2px solid var(--ltc-orange);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .ltc-footer a {
+            color: white;
+            transition: all 0.3s;
+        }
+        
+        .ltc-footer a:hover {
+            color: var(--ltc-orange);
+            transform: translateX(5px);
+        }
+        
+        .ltc-footer .social-icons a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            margin-right: 8px;
+            transition: all 0.3s;
+        }
+        
+        .ltc-footer .social-icons a:hover {
+            background: var(--ltc-orange);
+            transform: translateY(-3px);
+        }
+        
+        .ltc-footer .social-icons a:hover i {
+            color: #144a29 !important;
+        }
+        
+        .ltc-footer .bi {
+            color: var(--ltc-orange);
+        }
+        
+        .ltc-footer img {
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
+        }
+        
+        .border-warning {
+            border-color: var(--ltc-orange) !important;
+        }
+        
+        .text-warning {
+            color: var(--ltc-orange) !important;
+        }
+        
+        .bg-warning {
+            background-color: var(--ltc-orange) !important;
+        }
+    </style>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="bg-light py-3 border-bottom">
+    <div class="container d-flex align-items-center justify-content-between flex-wrap">
+        <div class="d-flex align-items-center">
+            <img src="../Images/LTC new transparent.png" alt="Lift the Children Logo" class="img-fluid me-3" style="max-height:80px; width: auto;" onerror="this.src='https://via.placeholder.com/80x80?text=LTC';">
+            <h4 class="mb-0" style="color: var(--ltc-green);">Supporting Vulnerable Children</h4>
+        </div>
+        <div class="mt-2 mt-sm-0">
+            <span class="badge p-2" style="background-color: var(--ltc-orange); color: var(--ltc-black);"><i class="bi bi-telephone"></i> 1-866-502-5124</span>
+        </div>
+    </div>
+</header>
+
+<!-- ================= NAVBAR ================= -->
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top" style="background-color: var(--ltc-green);">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="index.html"><i class="bi bi-heart-fill me-1" style="color: var(--ltc-orange);"></i>Lift The Children</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+                <li class="nav-item"><a class="nav-link" href="programs.html">Our Work</a></li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">More</a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="gallery.html">Gallery</a></li>
+                        <li><a class="dropdown-item" href="news.html">News & Updates</a></li>
+                        <li><a class="dropdown-item" href="faq.html">FAQ</a></li>
+                        <li><a class="dropdown-item" href="donate.html">Donate</a></li>
+                        <li><a class="dropdown-item" href="contact.html">Contact</a></li>
+                        <li><a class="dropdown-item" href="volunteer.html">Volunteer</a></li>
+                    </ul>
+                </li>
+            </ul>
+            <a href="donate.html" class="btn" style="background-color: var(--ltc-orange); color: var(--ltc-black);"><i class="bi bi-gift"></i> Donate</a>
+        </div>
+    </div>
+</nav>
+
+<!-- ================= HERO SECTION ================= -->
+<section class="hero-section text-center py-5">
+    <div class="container">
+        <h1 class="display-4 fw-bold">Giving Children Hope & a Better Future</h1>
+        <p class="lead mt-3 col-lg-8 mx-auto">
+            Lift the Children supports vulnerable children through care reform,
+            family-based care, and capacity building for children's institutions.
+        </p>
+        <div class="mt-4">
+            <a href="volunteer.html" class="btn btn-warning btn-lg me-2"><i class="bi bi-person-raise"></i> Get Involved</a>
+            <a href="donate.html" class="btn btn-outline-light btn-lg"><i class="bi bi-heart"></i> Donate</a>
+        </div>
+        
+        <!-- Quick Stats -->
+        <div class="row mt-5">
+            <div class="col-md-4">
+                <div class="stat-number">2,500+</div>
+                <p class="text-warning fw-bold">Children Helped</p>
+            </div>
+            <div class="col-md-4">
+                <div class="stat-number">15</div>
+                <p class="text-warning fw-bold">Partner Communities</p>
+            </div>
+            <div class="col-md-4">
+                <div class="stat-number">120+</div>
+                <p class="text-warning fw-bold">Caregivers Trained</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= CAROUSEL ================= -->
+<div id="mainCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="5000">
+    <div class="carousel-indicators">
+        <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="0" class="active"></button>
+        <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="1"></button>
+        <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="2"></button>
+        <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="3"></button>
+    </div>
+    <div class="carousel-inner">
+        <div class="carousel-item active">
+            <img src="../Work Photos/_MG_9516.jpg" class="d-block w-100" alt="Children Care" onerror="this.src='https://via.placeholder.com/1200x500?text=Children+Care';">
+            <div class="carousel-caption d-none d-md-block">
+                <h5>Loving Care</h5>
+                <p>Every child deserves a nurturing environment to thrive.</p>
+            </div>
+        </div>
+        <div class="carousel-item">
+            <img src="../Work Photos/_MG_9520.jpg" class="d-block w-100" alt="Community Support" onerror="this.src='https://via.placeholder.com/1200x500?text=Community+Support';">
+            <div class="carousel-caption d-none d-md-block">
+                <h5>Community Support</h5>
+                <p>Strengthening families and communities across Kenya.</p>
+            </div>
+        </div>
+        <div class="carousel-item">
+            <img src="../Work Photos/_MG_9523.jpg" class="d-block w-100" alt="Training Programs" onerror="this.src='https://via.placeholder.com/1200x500?text=Training+Programs';">
+            <div class="carousel-caption d-none d-md-block">
+                <h5>Training & Capacity</h5>
+                <p>Empowering caregivers and institutions with skills.</p>
+            </div>
+        </div>
+        <div class="carousel-item">
+            <img src="../Work Photos/_MG_9525.jpg" class="d-block w-100" alt="Family Reintegration" onerror="this.src='https://via.placeholder.com/1200x500?text=Family+Reintegration';">
+            <div class="carousel-caption d-none d-md-block">
+                <h5>Family Reintegration</h5>
+                <p>Bringing children back to safe, loving families.</p>
+            </div>
+        </div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#mainCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#mainCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+    </button>
+</div>
+
+<!-- ================= MISSION VISION CORE ================= -->
+<section class="container my-5">
+    <div class="row g-4 text-center">
+        <div class="col-md-4">
+            <div class="card mission-card p-4 h-100 border-0">
+                <i class="bi bi-heart-fill icon-style"></i>
+                <h3 class="mt-3">Mission</h3>
+                <p>To lift children out of vulnerability into hope, safety, and a better future through family-based care.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card vision-card p-4 h-100 border-0">
+                <i class="bi bi-eye-fill icon-style"></i>
+                <h3 class="mt-3">Vision</h3>
+                <p>A world where every child grows up in a safe, loving, and supportive family environment.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card purpose-card p-4 h-100 border-0">
+                <i class="bi bi-stars icon-style"></i>
+                <h3 class="mt-3">Core Purpose</h3>
+                <p>To support vulnerable children with basic needs while enabling reintegration into families.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= PROGRAMS PREVIEW ================= -->
+<section class="container my-5">
+    <h2 class="text-center mb-4"><span class="border-bottom border-3 pb-2" style="border-color: var(--ltc-orange) !important; color: var(--ltc-green);">Our Programs</span></h2>
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card program-preview-card h-100 shadow">
+                <img src="../Work Photos/_MG_9516.jpg" class="card-img-top" alt="Child Protection" style="height: 200px; object-fit: cover;" onerror="this.src='https://via.placeholder.com/400x200?text=Child+Protection';">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="bi bi-shield-check me-2" style="color: var(--ltc-orange);"></i>Child Protection</h5>
+                    <p class="card-text">Ensuring children live in safe, nurturing, and protective environments.</p>
+                    <a href="programs.html#protection" class="btn btn-outline-warning btn-sm">Learn More</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card program-preview-card h-100 shadow">
+                <img src="../Work Photos/_MG_9520.jpg" class="card-img-top" alt="Care Reform" style="height: 200px; object-fit: cover;" onerror="this.src='https://via.placeholder.com/400x200?text=Care+Reform';">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="bi bi-arrow-repeat me-2" style="color: var(--ltc-orange);"></i>Care Reform</h5>
+                    <p class="card-text">Supporting transition from institutional care to family-based care.</p>
+                    <a href="programs.html#reform" class="btn btn-outline-warning btn-sm">Learn More</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card program-preview-card h-100 shadow">
+                <img src="../Work Photos/_MG_9523.jpg" class="card-img-top" alt="Capacity Building" style="height: 200px; object-fit: cover;" onerror="this.src='https://via.placeholder.com/400x200?text=Capacity+Building';">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="bi bi-bar-chart-steps me-2" style="color: var(--ltc-orange);"></i>Capacity Building</h5>
+                    <p class="card-text">Training staff and strengthening systems in children's homes.</p>
+                    <a href="programs.html#capacity" class="btn btn-outline-warning btn-sm">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="text-center mt-4">
+        <a href="programs.html" class="btn btn-lg" style="background-color: var(--ltc-green); color: white;"><i class="bi bi-arrow-right"></i> View All Programs</a>
+    </div>
+</section>
+
+<!-- ================= TESTIMONIALS ================= -->
+<section class="py-5" style="background-color: var(--ltc-grey-white);">
+    <div class="container">
+        <h2 class="text-center mb-5" style="color: var(--ltc-green);">Success Stories</h2>
+        <div class="row">
+            <div class="col-lg-6 mb-4">
+                <div class="testimonial-card p-4">
+                    <div class="d-flex">
+                        <i class="bi bi-chat-quote-fill fs-1 me-3" style="color: var(--ltc-orange);"></i>
+                        <div>
+                            <p class="fst-italic">"After reintegration, my two grandchildren are back in school and smiling again. Lift the Children walked with us every step."</p>
+                            <div><strong>— Grace M., Kenya</strong></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 mb-4">
+                <div class="testimonial-card p-4">
+                    <div class="d-flex">
+                        <i class="bi bi-chat-quote-fill fs-1 me-3" style="color: var(--ltc-orange);"></i>
+                        <div>
+                            <p class="fst-italic">"The training helped our children's home transition to family-style care. Children are thriving in ways we never imagined!"</p>
+                            <div><strong>— Samuel K., Care Worker</strong></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= NEWSLETTER ================= -->
+<section class="container my-5">
+    <div class="newsletter-section p-5">
+        <div class="row align-items-center">
+            <div class="col-md-6">
+                <h3 style="color: var(--ltc-green);"><i class="bi bi-envelope-paper me-2" style="color: var(--ltc-orange);"></i>Stay Connected</h3>
+                <p class="lead mb-0">Sign up for updates on our work and stories of hope.</p>
+            </div>
+            <div class="col-md-6">
+                <form class="d-flex">
+                    <input type="email" class="form-control me-2" placeholder="Your email address" required>
+                    <button type="submit" class="btn btn-warning">Subscribe</button>
+                </form>
+                <p class="small text-muted mt-2">We respect your privacy. Unsubscribe anytime.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= CALL TO ACTION ================= -->
+<section class="cta-section text-center py-5">
+    <div class="container">
+        <h2 class="fw-bold">Be Part of the Change</h2>
+        <p class="lead mb-4">Your support can transform a child's life.</p>
+        <a href="donate.html" class="btn btn-dark btn-lg me-2"><i class="bi bi-heart-fill"></i> Donate Now</a>
+        <a href="volunteer.html" class="btn btn-outline-dark btn-lg"><i class="bi bi-people"></i> Volunteer</a>
+    </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="ltc-footer pt-5 pb-3">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4 mb-4 text-center text-md-start">
+                <img src="../Images/LTC new transparent.png" alt="Lift the Children Logo" class="img-fluid mb-3" style="max-height:80px;" onerror="this.src='https://via.placeholder.com/80x80?text=LTC';">
+                <div class="social-icons">
+                    <a href="https://www.facebook.com/LiftTheChildren" target="_blank"><i class="bi bi-facebook"></i></a>
+                    <a href="https://www.instagram.com/LiftTheChildren" target="_blank"><i class="bi bi-instagram"></i></a>
+                    <a href="https://www.youtube.com/@LiftTheChildren" target="_blank"><i class="bi bi-youtube"></i></a>
+                    <a href="https://www.linkedin.com/company/lift-the-children" target="_blank"><i class="bi bi-linkedin"></i></a>
+                </div>
+                <p class="mt-3 text-white-50 small">Registered 501(c)(3) non-profit</p>
+            </div>
+            <div class="col-md-4 mb-4">
+                <h5>USA & Canada</h5>
+                <p class="mb-2"><i class="bi bi-envelope-fill me-2"></i> info@liftthechildren.org</p>
+                <p class="mb-2"><i class="bi bi-telephone-fill me-2"></i> 1-866-502-5124</p>
+                <p class="mb-2"><i class="bi bi-geo-alt-fill me-2"></i> 23480 40th Ave, Langley Twp, BC, Canada</p>
+                <p class="mb-2"><i class="bi bi-geo-alt-fill me-2"></i> 921 Central Ave N, Kent, WA, USA</p>
+                <p class="mb-0"><small>EIN: 46-1834656</small></p>
+            </div>
+            <div class="col-md-4 mb-4">
+                <h5>Africa</h5>
+                <p class="mb-2"><i class="bi bi-person-circle me-2"></i> Mary Kamau, Country Director</p>
+                <p class="mb-2"><i class="bi bi-envelope-fill me-2"></i> mary@liftthechildren.org</p>
+                <p class="mb-2"><i class="bi bi-telephone-fill me-2"></i> +254-711-15-7070</p>
+                <p class="mb-2"><i class="bi bi-geo-alt-fill me-2"></i> Nairobi County, Kenya</p>
+                <p class="mb-0"><small>CC Reg: 80569 0690 RR 0001</small></p>
+            </div>
+        </div>
+        <div class="row mt-4 pt-3" style="border-top: 1px solid rgba(255,255,255,0.1);">
+            <div class="col-md-6 text-center text-md-start">
+                <p class="mb-0 small text-white-50">&copy; 2026 Lift the Children. All rights reserved.</p>
+            </div>
+            <div class="col-md-6 text-center text-md-end">
+                <a href="privacy.html" class="text-white-50 text-decoration-none small me-3">Privacy</a>
+                <a href="terms.html" class="text-white-50 text-decoration-none small me-3">Terms</a>
+                <a href="sitemap.xml" class="text-white-50 text-decoration-none small">Sitemap</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- Back to Top Button -->
+<button id="backToTop" class="btn" title="Back to top"><i class="bi bi-arrow-up-short fs-3"></i></button>
+
+<!-- WhatsApp Chat Button -->
+<a href="https://wa.me/254711157070?text=Hello%2C%20I'm%20interested%20in%20learning%20more%20about%20Lift%20the%20Children" 
+   class="whatsapp-chat" 
+   target="_blank" 
+   rel="noopener noreferrer"
+   aria-label="Chat with us on WhatsApp">
+    <i class="bi bi-whatsapp"></i>
+    <span class="whatsapp-tooltip">Chat with us</span>
+</a>
+
+<!-- Scripts -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+$(function(){
+    // jQuery UI button styling
+    $("button, .btn").button();
+
+    // Hover animation for mission cards
+    $(".mission-card, .vision-card, .purpose-card").hover(
+        function(){ $(this).addClass("shadow-lg").css("transform","translateY(-8px)"); },
+        function(){ $(this).removeClass("shadow-lg").css("transform","translateY(0)"); }
+    );
+
+    // Back to top
+    $(window).scroll(function() {
+        if ($(this).scrollTop() > 300) {
+            $('#backToTop').fadeIn();
+        } else {
+            $('#backToTop').fadeOut();
+        }
+    });
+    $('#backToTop').click(function() {
+        $('html, body').animate({ scrollTop: 0 }, 400);
+    });
+
+    // Newsletter form
+    $('.newsletter-section form').submit(function(e){
+        e.preventDefault();
+        alert('Thank you for subscribing to our newsletter!');
+        $(this)[0].reset();
+    });
+});
+</script>
+</body>
+</html>
